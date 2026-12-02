@@ -1,8 +1,0 @@
-{
-  "Opening": {"scene":0,"action":2.5,"preview":"Opening.mp4","tags":["情境建立","双杯同桌"]},
-  "Care": {"scene":1,"action":4.4,"preview":"Care-v2.mp4","tags":["注意力转移","翻面揭示"]},
-  "Listen": {"scene":2,"action":4.6,"preview":"Listen.mp4","tags":["提问与回答","双向交流"]},
-  "Respect": {"scene":3,"action":2.15,"preview":"Respect.mp4","tags":["停顿","信息撤去"]},
-  "Respond": {"scene":4,"action":3.0,"preview":"Respond-v2.mp4","tags":["需求与回应","递送物体"]},
-  "Close": {"scene":5,"action":0,"preview":"Close.mp4","tags":["回扣开场","双杯同桌"]}
-}
