@@ -1,0 +1,10 @@
+# 合并到视频项目的 .codex/config.toml，并替换四个示例路径。
+[mcp_servers.jianying-local]
+command = 'D:\工具\jianying-mcp\.venv\Scripts\python.exe'
+args = ['D:\工具\jianying-mcp\run_mcp.py']
+enabled_tools = ["jianying_doctor", "list_jianying_drafts", "inspect_jianying_draft"]
+
+[mcp_servers.jianying-local.env]
+PYTHONIOENCODING = "utf-8"
+JIANYING_INSTALL_DIR = 'D:\剪映专业版\版本目录'
+JIANYING_DRAFT_ROOT = 'D:\视频项目\剪映工程'
