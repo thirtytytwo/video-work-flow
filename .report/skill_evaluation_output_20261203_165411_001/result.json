@@ -1,0 +1,429 @@
+[
+  {
+    "skill_name": "jianying-video-workflow",
+    "skill_path": "skills/jianying-video-workflow",
+    "file_size_kb": 4.28,
+    "timestamp": "2026-12-03T16:54:11+08:00",
+    "strict_mode": true,
+    "base_score": 85,
+    "bonus_score": 0,
+    "total_score": 85,
+    "max_base_score": 100,
+    "grade": "B",
+    "dimensions": [
+      {
+        "key": "structure",
+        "name": "结构合规性",
+        "score": 9,
+        "max_score": 12,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "frontmatter 完整性",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "YAML 可解析，含非空 name、description。两项连同键名共 120 字符。"
+          },
+          {
+            "name": "name 合规性",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "jianying-video-workflow 为 23 个字符，使用小写字母和单个连字符，与目录名一致。"
+          },
+          {
+            "name": "目录结构",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "入口位于 skills/jianying-video-workflow/SKILL.md。仓库版与个人安装版的 5 个文件逐一 SHA-256 相同。"
+          },
+          {
+            "name": "具名概述段落",
+            "max_score": 3,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "SKILL.md 第 8 行有实质概述，但没有本次严格评分表列出的 Overview 或“概述”标题。官方规范允许自由组织正文。[Agent Skills 格式规范](https://agentskills.io/specification#body-content)"
+          },
+          {
+            "name": "支撑文件合理性",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "两份可直接填写的表在 assets/，换片操作在 references/timeline.md。agents/openai.yaml 可解析，入口内 3 个相对链接均指向包内文件。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "开头已说明稿件和时间线的权威来源，严格量表的具名概述项未得分。",
+            "location": "SKILL.md 第 6–10 行",
+            "suggestion": "需要满足这项本地评分规则时，在现有导语上加“概述”标题即可。"
+          }
+        ]
+      },
+      {
+        "key": "description",
+        "name": "描述清晰度",
+        "score": 11,
+        "max_score": 14,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "触发条件明确",
+            "max_score": 4,
+            "actual_score": 4,
+            "passed": true,
+            "evidence": "第 3 行限定外部制作 Clip 与同一剪映原生草稿协作，并列出 A/V 接稿、按工程时间码换片等请求。"
+          },
+          {
+            "name": "仅描述触发条件",
+            "max_score": 3,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "“接稿整理 A/V 对照表、确认后细化分镜”将执行顺序写入发现描述，按本地量表扣分。"
+          },
+          {
+            "name": "第三人称",
+            "max_score": 1,
+            "actual_score": 1,
+            "passed": true,
+            "evidence": "使用“用于”“适用于”，没有第一人称。"
+          },
+          {
+            "name": "具体触发词",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "包含剪映原生草稿、A/V 对照表、工程时间码、局部换片和 4K60。"
+          },
+          {
+            "name": "长度控制",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "description 实测 77 字符，低于量表建议的 500 字符。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "阶段顺序占用了描述字段，当前支持的项目初始化场景却未直接列出。",
+            "location": "SKILL.md 第 3 行、第 30–34 行",
+            "suggestion": "把各项写成用户会发出的独立请求，例如剪映项目初始化、分段 A/V 整理、按时间码换片和定稿交付。确认先后关系留在正文。"
+          }
+        ]
+      },
+      {
+        "key": "clarity",
+        "name": "段落描述清晰度",
+        "score": 9,
+        "max_score": 11,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "概述清晰",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "第 8 行的前两句分别确定文案和剪辑的依据，并允许从当前请求所在阶段进入。"
+          },
+          {
+            "name": "输入输出可理解",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "第 12–14 行区分首次接稿与确认后的文案、镜头表。第 27–28 行区分工程及定稿 Clip 与按需导出的母版。"
+          },
+          {
+            "name": "指令可执行",
+            "max_score": 3,
+            "actual_score": 1,
+            "passed": false,
+            "evidence": "日常接稿、审片可按文操作。安装包没有初始化所需的项目指令模板，本机 PATH 未找到 video-workflow。定稿换回一节也没有说明同一 Clip 多处采用不同版本时怎样逐实例匹配。"
+          },
+          {
+            "name": "术语一致",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "段号、Clip 编号、工程区间、素材入出点在入口、模板和参考中含义一致。"
+          },
+          {
+            "name": "逻辑结构",
+            "max_score": 1,
+            "actual_score": 1,
+            "passed": true,
+            "evidence": "正文按接稿、制作、换片和交付展开，另设新项目初始化小节。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Major",
+            "description": "仅持有个人安装包并从新目录开工时，第 32 行要复制工具仓库的 AGENTS.md，但未说明如何定位仓库，包内也没有该模板。两个空表可以建立，项目指令的来源仍不确定。",
+            "location": "SKILL.md 第 32 行；assets/",
+            "suggestion": "提供可随包读取并与仓库同步的 AGENTS.md，或把工具仓库路径列为初始化输入。缺少来源时保留已建文件并报告缺项，继续沿用现有的原生草稿验收条件。"
+          },
+          {
+            "severity": "Major",
+            "description": "局部换片段落指向按实例复核的说明，批量回填 4K 段落只要求逐 Clip 渲染和回读引用。若两个实例分别确认了 v003 和 v004，按 Clip 编号统一换成 v004 会改变其中一个已确认的画面。",
+            "location": "SKILL.md 第 26–28 行；references/timeline.md 第 5、11、15 行",
+            "suggestion": "在定稿换回处也引用实例复核步骤。重新读取最新保存件，按实例的工程区间、素材入出点和确认版本映射同版 4K，再比对切点与音轨。"
+          }
+        ]
+      },
+      {
+        "key": "redundancy",
+        "name": "无冗余",
+        "score": 9,
+        "max_score": 11,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "跨段落无重复",
+            "max_score": 3,
+            "actual_score": 2,
+            "passed": false,
+            "evidence": "第 27 行与 timeline.md 第 21 行均完整列出定段确认的版本、稿件、录音和工程区间。"
+          },
+          {
+            "name": "内联与拆分",
+            "max_score": 2,
+            "actual_score": 1,
+            "passed": false,
+            "evidence": "参考文档 21 行，落入量表建议内联的 50 行以内。按任务加载仍有价值，接稿不需要加载换片步骤。"
+          },
+          {
+            "name": "示例适量",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "两个版本文件名构成一组示例；素材入点示例解释了为什么 5 秒的工程区间可能需要 9 秒素材。"
+          },
+          {
+            "name": "跨引用合理",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "入口直接链接本包资源，没有对另一项 skill 的隐式依赖。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "定段确认字段在入口和换片参考里维护两遍。",
+            "location": "SKILL.md 第 27 行；references/timeline.md 第 21 行",
+            "suggestion": "让修改记录模板承载字段清单，在两处正文按需指向该模板。"
+          }
+        ]
+      },
+      {
+        "key": "consistency",
+        "name": "无前后矛盾",
+        "score": 11,
+        "max_score": 12,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "规则无矛盾",
+            "max_score": 4,
+            "actual_score": 4,
+            "passed": true,
+            "evidence": "第 12–14 行保留先交 A/V 表、确认后拆 Clip 的方案边界。第 20、27、28 行的版本、交付规格和母版触发条件一致。"
+          },
+          {
+            "name": "示例符合规则",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "v003 预览与 4K60 文件共用编号；素材第 4–9 秒的示例与素材覆盖条件吻合。"
+          },
+          {
+            "name": "元数据与正文对应",
+            "max_score": 3,
+            "actual_score": 2,
+            "passed": false,
+            "evidence": "描述中的各项操作均有正文支持。第 30–34 行另支持初始化，元数据中缺少相应触发词。"
+          },
+          {
+            "name": "术语统一",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "同一实例用工程轨道和时间范围区分。文件版本由稳定 Clip 编号与 vNNN 组合标识。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "仅按描述做发现时，“初始化新的剪映协作项目”这个请求缺少直接匹配词。",
+            "location": "SKILL.md 第 3、30 行",
+            "suggestion": "调整描述时补入“项目初始化”。"
+          }
+        ]
+      },
+      {
+        "key": "io-definition",
+        "name": "输入输出定义清晰度",
+        "score": 7,
+        "max_score": 8,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "输入定义",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "第 12 行列出稿件、主题、全片动效配色和逐段参考。局部回改使用最新保存件、反馈时间码及用户确认的新稿或录音。"
+          },
+          {
+            "name": "输出定义",
+            "max_score": 3,
+            "actual_score": 3,
+            "passed": true,
+            "evidence": "三份前期文档的位置、独立 Clip 的编号和版本、修改记录与按需导出的母版均有对应说明。"
+          },
+          {
+            "name": "边界及异常",
+            "max_score": 2,
+            "actual_score": 1,
+            "passed": false,
+            "evidence": "已覆盖缺项、重新保存、素材过短与后续切点受影响等情形。timeline.md 第 19 行对精确帧只提素材入点，未说明剪映变速时如何换算。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "在经剪映变速的实例中，单凭素材入点和工程经过时间不能唯一确定对应源帧。例如素材入点为 4 秒、正向 2 倍速时，工程经过 1 秒对应素材 6 秒。",
+            "location": "references/timeline.md 第 19 行",
+            "suggestion": "逐帧核查先读取该实例的播放时间映射。无法读取或复现该映射时，使用工程导出的画面判断工程帧。"
+          }
+        ]
+      },
+      {
+        "key": "context-efficiency",
+        "name": "上下文占用效率",
+        "score": 17,
+        "max_score": 18,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "入口文件大小",
+            "max_score": 8,
+            "actual_score": 8,
+            "passed": true,
+            "evidence": "SKILL.md 为 4,384 字节，约 4.28 KiB，共 34 行。"
+          },
+          {
+            "name": "信息密度",
+            "max_score": 7,
+            "actual_score": 7,
+            "passed": true,
+            "evidence": "段落分别决定阶段交付物、素材命名、写入条件及验收办法。除个别重复字段外，每个制作环节都有独立用途。"
+          },
+          {
+            "name": "重型参考外部化",
+            "max_score": 2,
+            "actual_score": 2,
+            "passed": true,
+            "evidence": "没有超过 100 行的参考。入口按相对路径引用换片细节。"
+          },
+          {
+            "name": "外部化一致性",
+            "max_score": 1,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "第 27 行与 timeline.md 第 21 行实质重复同一组定段记录字段。按严格规则，该子项上限为 1 分，存在重复得 0 分。"
+          }
+        ],
+        "issues": [
+          {
+            "severity": "Minor",
+            "description": "定段字段在入口和参考中重复，占用了可按需加载的上下文。",
+            "location": "SKILL.md 第 27 行；references/timeline.md 第 21 行",
+            "suggestion": "合并字段清单，保留各阶段使用时机。"
+          }
+        ]
+      },
+      {
+        "key": "command-availability",
+        "name": "命令入口可用性",
+        "score": 0,
+        "max_score": 1,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "同名 slash command",
+            "max_score": 1,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "在仓库的 commands/ 下未检出 jianying-video-workflow.md。CLI 约定 video-workflow init 属于另一种入口。本项为可选加分。"
+          }
+        ],
+        "issues": []
+      },
+      {
+        "key": "cross-platform",
+        "name": "脚本跨平台支持",
+        "score": 0,
+        "max_score": 1,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "脚本平台覆盖",
+            "max_score": 1,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "技能包未附可执行脚本，本项不适用，仅计 0 加分。"
+          }
+        ],
+        "issues": []
+      },
+      {
+        "key": "structured-output",
+        "name": "结构化输入与输出",
+        "score": 0,
+        "max_score": 1,
+        "status": "warn",
+        "checks": [
+          {
+            "name": "同时提供类型化输入和输出模板",
+            "max_score": 1,
+            "actual_score": 0,
+            "passed": false,
+            "evidence": "assets/ 两份 Markdown 表格定义了输出字段。输入通过正文描述，缺少本加分项要求的带类型参数表。"
+          }
+        ],
+        "issues": []
+      }
+    ],
+    "suggestions": [
+      {
+        "priority": "P1",
+        "dimension": "clarity",
+        "suggestion": "让独立安装的 skill 能确定初始化所用 AGENTS.md 的来源。验收场景是在工具仓库外建新项目，能复制正确指令，或明确指出尚缺来源。"
+      },
+      {
+        "priority": "P1",
+        "dimension": "clarity",
+        "suggestion": "定稿换片按最新时间线实例匹配同版 4K。用同一 Clip 在两处分别确认 v003、v004 的案例核对两处素材路径、入出点和相邻切点。"
+      },
+      {
+        "priority": "P2",
+        "dimension": "io-definition",
+        "suggestion": "逐帧问题说明变速时的时间映射和导出取证方法。"
+      },
+      {
+        "priority": "P2",
+        "dimension": "description",
+        "suggestion": "描述补入“项目初始化”，去掉有先后顺序的写法。"
+      },
+      {
+        "priority": "P2",
+        "dimension": "redundancy",
+        "suggestion": "定段字段集中在修改记录模板，正文保留填写时机。"
+      }
+    ]
+  }
+]
